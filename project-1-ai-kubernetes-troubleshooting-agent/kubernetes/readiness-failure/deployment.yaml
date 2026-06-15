@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: readiness-fail
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: readiness-fail
+
+  template:
+    metadata:
+      labels:
+        app: readiness-fail
+
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 9999
+
+          initialDelaySeconds: 5
+          periodSeconds: 5

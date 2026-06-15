@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dns-failure-app
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: dns-failure
+
+  template:
+    metadata:
+      labels:
+        app: dns-failure
+
+    spec:
+      containers:
+      - name: dns
+        image: busybox
+
+        command:
+        - sh
+        - -c
+        - |
+          nslookup fake-service.default.svc.cluster.local
+          sleep 3600

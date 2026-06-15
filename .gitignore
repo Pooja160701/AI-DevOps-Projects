@@ -157,6 +157,11 @@ ENV/
 env.bak/
 venv.bak/
 
+commands
+
+# Database
+incidents.db
+
 # Spyder project settings
 .spyderproject
 .spyproject

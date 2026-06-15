@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: oom-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: oom-app
+  template:
+    metadata:
+      labels:
+        app: oom-app
+    spec:
+      containers:
+      - name: app
+        image: python:3.11
+        command:
+        - python
+        - -c
+        - |
+          x = "A" * 1000000000
+        resources:
+          limits:
+            memory: "64Mi"
